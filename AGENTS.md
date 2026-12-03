@@ -41,7 +41,7 @@ wbcom-i18n sync
 for f in languages/*.po; do printf "%s " "$f"; msgfmt --statistics -o /dev/null "$f"; done
 ```
 
-`sync` needs WP-CLI. It excludes `dist`, `build` and `libs` on top of make-pot's defaults; a plugin with other generated folders sets `potExclude` in its config.
+`sync` needs WP-CLI. It excludes `dist`, `build` and `libs` on top of make-pot's defaults; a plugin with other generated folders sets `potExclude` in its config. make-pot always skips folders named `test/` or `tests/`; a plugin with real code in one (Learnomy's Test gateway) lists it in `potInclude`, for example `"potInclude": "includes/gateways/test"`.
 
 `sync` prints any translator-comment warnings. Fix them in the code, because a missing or conflicting comment is what translators work from, then run `sync` again until it reports 0.
 
