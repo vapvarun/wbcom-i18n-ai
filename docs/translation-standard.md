@@ -118,6 +118,7 @@ Then the human half, by a person or an agent acting as one:
 
 ## Done means
 
+- The code is 100% translation-ready, in Free and in Pro: the `WordPress.WP.I18n` sniff reports nothing with the plugin's text domain, every script that calls `wp.i18n` has `wp_set_script_translations()` (blocks get it from `block.json`) and loads its JSON in a test locale, and no user-facing text is a literal in PHP or JS. This bar is not negotiable; it is what lets any language reach 100% later.
 - `wbcom-i18n check` shows no FAIL, and every REVIEW line has been looked at.
 - Every language is at 95% or more, translated and not fuzzy, in Free and in Pro.
 - The sample sheets for German, French and Japanese are marked, with 2 WRONG or fewer each.
