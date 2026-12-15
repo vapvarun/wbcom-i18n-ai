@@ -32,9 +32,9 @@ test('check: coverage, placeholders, glossary and register', () => {
 test('check: glossary reads the typographic apostrophe and lets a longer term own its strings', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chk-'));
   const file = path.join(dir, 'x-fr_FR.po');
-  const rows = [1, 2, 3, 4, 5].flatMap((i) => [[`Pending review ${i}`, `En attente d’examen ${i}`], [`Listing type ${i}`, `Type d’annonce ${i}`]]);
+  const rows = [1, 2, 3, 4, 5].flatMap((i) => [[`Pending review ${i}`, `En attente d’examen ${i}`], [`Listing type ${i}`, `Type d’annonce ${i}`], [`Nothing to review ${i}`, `Rien à examiner ${i}`]]);
   fs.writeFileSync(file, po(rows).replace('"Plural-Forms', '"Content-Type: text/plain; charset=UTF-8\\n"\n"Plural-Forms'));
-  const cfg = { domain: 'x', glossary: { review: { fr_FR: 'Avis' }, 'pending review': { fr_FR: "En attente d'examen" }, 'listing type': { fr_FR: "Type d'annonce" } } };
+  const cfg = { domain: 'x', glossary: { review: { fr_FR: 'Avis' }, 'pending review': { fr_FR: "En attente d'examen" }, 'listing type': { fr_FR: "Type d'annonce" }, 'to review': { meaning: 'moderation' } } };
   const r = checkPo(file, { locale: 'fr_FR' }, cfg, { out: dir });
   assert.equal(r.checks.find((x) => x.name === 'glossary').status, 'PASS');
 });
