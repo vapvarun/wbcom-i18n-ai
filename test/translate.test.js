@@ -3,7 +3,7 @@
 // audience from the source file, copied English, HTML tags, glossary hits.
 const test = require('node:test');
 const assert = require('node:assert');
-const { glossaryFor, glossaryHits, audienceOf, copiedEnglish, sameTags } = require('../lib/translate');
+const { pluralForms, glossaryFor, glossaryHits, audienceOf, copiedEnglish, sameTags } = require('../lib/translate');
 
 test('rich glossary gives each locale its own rendering; flat glossary still works', () => {
   const cfg = { glossary: { space: { meaning: 'a community area', de_DE: 'Bereich', fr_FR: 'espace' }, Badge: 'Abzeichen' } };
@@ -50,4 +50,12 @@ test('an acronym is protected in capitals only', () => {
   assert.deepStrictEqual(droppedTerms('Not the rest of your site.', 'Nicht der Rest deiner Website.', ['REST']), []);
   assert.deepStrictEqual(droppedTerms('Use the REST API.', 'Nutze die Schnittstelle.', ['REST', 'API']), ['REST', 'API']);
   assert.deepStrictEqual(droppedTerms('Reign Settings', 'Herrschaft Einstellungen', ['Reign']), ['Reign'], 'a capitalised brand still matches any case');
+});
+
+test('a plural answer must have every form; a one-form language may answer with a string', () => {
+  assert.deepStrictEqual(pluralForms('%d件', 1), ['%d件']);
+  assert.deepStrictEqual(pluralForms(['%d Eintrag', '%d Einträge'], 2), ['%d Eintrag', '%d Einträge']);
+  assert.strictEqual(pluralForms('%d Eintrag', 2), null);
+  assert.strictEqual(pluralForms(['%d Eintrag'], 2), null);
+  assert.strictEqual(pluralForms(['%d Eintrag', ''], 2), null);
 });
